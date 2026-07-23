@@ -135,34 +135,26 @@ template<
     typename = decltype(std::declval<String>().data()),
     typename = typename std::enable_if<!is_c_str_or_c_wstr<String>::value>::type
 > const typename char_type<String>::type* c_str(const String& path)
-{
-    return path.data();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template<
     typename String,
     typename = decltype(std::declval<String>().empty()),
     typename = typename std::enable_if<!is_c_str_or_c_wstr<String>::value>::type
 > bool empty(const String& path)
-{
-    return path.empty();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template<
     typename String,
     typename = typename std::enable_if<is_c_str_or_c_wstr<String>::value>::type
 > const typename char_type<String>::type* c_str(String path)
-{
-    return path;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template<
     typename String,
     typename = typename std::enable_if<is_c_str_or_c_wstr<String>::value>::type
 > bool empty(String path)
-{
-    return !path || (*path == 0);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace detail
 } // namespace mio
